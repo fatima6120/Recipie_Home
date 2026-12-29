@@ -9,11 +9,22 @@ import Footer from "./components/Footer";
 import Add from "./pages/Add";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Edit from "./pages/Edit";
+
+import { useState } from "react";
+import Signup from "./pages/Signup";
+import Login from "./pages/Login";
+
 function App() {
+  const [currentUser, setCurrentUser] = useState(
+    JSON.parse(localStorage.getItem("user")),
+  );
   return (
     <div className="app">
       <BrowserRouter>
-        <NavBar></NavBar>
+        <NavBar
+          currentUser={currentUser}
+          setCurrentUser={setCurrentUser}
+        ></NavBar>
         <div className="mainC">
           <Routes>
             <Route path="" element={<Home />}></Route>
@@ -24,6 +35,11 @@ function App() {
             <Route path="recipe/:id" element={<RecipeDetails />}></Route>
             <Route path="add" element={<Add />}></Route>
             <Route path="edit/:id" element={<Edit />}></Route>
+            <Route path="signup" element={<Signup />}></Route>
+            <Route
+              path="login"
+              element={<Login setCurrentUser={setCurrentUser} />}
+            ></Route>
           </Routes>
           <Footer />
         </div>

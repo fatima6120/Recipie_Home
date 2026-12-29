@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import "../style/Nav.css";
 import { Link } from "react-router-dom";
-
-const NavBar = () => {
+const NavBar = ({ currentUser, setCurrentUser }) => {
   const [mobileMenu, setMobileMenu] = useState(false);
   function openMenu() {
     setMobileMenu(!mobileMenu);
   }
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    setCurrentUser(null);
+  };
   return (
     <>
       <nav className="navbar">
@@ -26,7 +29,14 @@ const NavBar = () => {
               <Link to="Smoothies">Smoothies</Link>
             </div>
           </div>
-          <Link to="add">Add Recipe</Link>
+          {currentUser && <Link to="add">Add Recipe</Link>}
+          {currentUser && (
+            <Link to="" onClick={handleLogout}>
+              Log out
+            </Link>
+          )}
+          {!currentUser && <Link to="login">Log in</Link>}
+          {!currentUser && <Link to="signup">Sign up</Link>}
           <Link to="ContactUs">Contact us</Link>
         </div>
         <div className="mobile-icon">
@@ -39,7 +49,14 @@ const NavBar = () => {
         <Link to="MainDishes">Main Dishes</Link>
         <Link to="Desserts">Desserts</Link>
         <Link to="Smoothies">Smoothies</Link>
-        <Link to="add">Add Recipe</Link>
+        {currentUser && <Link to="add">Add Recipe</Link>}
+        {currentUser && (
+          <Link to="" onClick={handleLogout}>
+            Log out
+          </Link>
+        )}
+        {!currentUser && <Link to="login">Log in</Link>}
+        {!currentUser && <Link to="signup">Sign up</Link>}
       </div>
     </>
   );

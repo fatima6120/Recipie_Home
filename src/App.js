@@ -7,7 +7,7 @@ import Smoothies from "./pages/Smoothies";
 import RecipeDetails from "./pages/RecipeDetails";
 import Footer from "./components/Footer";
 import Add from "./pages/Add";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { HashRouter, Route, Routes } from "react-router-dom";
 import Edit from "./pages/Edit";
 
 import { useState } from "react";
@@ -20,7 +20,7 @@ function App() {
   );
   return (
     <div className="app">
-      <BrowserRouter>
+      <HashRouter>
         <NavBar
           currentUser={currentUser}
           setCurrentUser={setCurrentUser}
@@ -32,9 +32,18 @@ function App() {
             <Route path="MainDishes" element={<MainDishes />}></Route>
             <Route path="Desserts" element={<Desserts />}></Route>
             <Route path="Smoothies" element={<Smoothies />}></Route>
-            <Route path="recipe/:id" element={<RecipeDetails />}></Route>
-            <Route path="add" element={<Add />}></Route>
-            <Route path="edit/:id" element={<Edit />}></Route>
+            <Route
+              path="recipe/:id"
+              element={<RecipeDetails currentUser={currentUser} />}
+            ></Route>
+            <Route
+              path="add"
+              element={<Add currentUser={currentUser} />}
+            ></Route>
+            <Route
+              path="edit/:id"
+              element={<Edit currentUser={currentUser} />}
+            ></Route>
             <Route path="signup" element={<Signup />}></Route>
             <Route
               path="login"
@@ -43,7 +52,7 @@ function App() {
           </Routes>
           <Footer />
         </div>
-      </BrowserRouter>
+      </HashRouter>
     </div>
   );
 }

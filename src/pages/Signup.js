@@ -15,7 +15,7 @@ const Signup = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:5000/signup", user);
+      await axios.post("/signup", user);
       navigate("/login");
     } catch (err) {
       console.log(err);

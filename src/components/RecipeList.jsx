@@ -9,9 +9,7 @@ const RecipeList = ({ category }) => {
   useEffect(() => {
     const fetchRecipes = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:5000/recipes/category/${category}`,
-        );
+        const res = await axios.get(`/recipes/category/${category}`);
         setRecipes(res.data);
       } catch (err) {
         console.log(err);

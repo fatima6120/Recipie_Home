@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../style/contact.css";
 
-const Add = () => {
+const Add = ({ currentUser }) => {
   const navigate = useNavigate();
 
   const [recipe, setRecipe] = useState({
@@ -21,7 +21,7 @@ const Add = () => {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/categories");
+        const res = await axios.get("/categories");
         setCategories(res.data);
       } catch (err) {
         console.log(err);
@@ -37,7 +37,9 @@ const Add = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:5000/recipes", recipe);
+      const res = await axios.post("/recipes", recipe, {
+        headers: { Authorization: currentUser.token },
+      });
       navigate(`/recipe/${res.data.insertId}`);
     } catch (err) {
       console.log(err);

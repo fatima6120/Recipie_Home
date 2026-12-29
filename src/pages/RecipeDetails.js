@@ -1,17 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import "../style/RecipeDetails.css";
 
-const RecipeDetails = () => {
+const RecipeDetails = ({ currentUser }) => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [recipe, setRecipe] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchRecipe = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/recipes/${id}`);
+        const res = await axios.get(`/recipes/${id}`);
         setRecipe(res.data);
       } catch (err) {
         console.log(err);
@@ -21,8 +22,25 @@ const RecipeDetails = () => {
     fetchRecipe();
   }, [id]);
 
+  const handleDelete = async () => {
+    if (!window.confirm("Delete this recipe?")) return;
+    try {
+      await axios.delete(`/recipes/${id}`, {
+        headers: { Authorization: currentUser.token },
+      });
+      navigate("/");
+    } catch (err) {
+      console.log(err);
+      setError("Something went wrong! The recipe was not deleted.");
+    }
+  };
+
   if (error) return <h2 className="recipe-message">{error}</h2>;
   if (!recipe) return <h2 className="recipe-message">Loading...</h2>;
+
+  const canChange =
+    currentUser &&
+    (currentUser.role === "admin" || currentUser.id === recipe.UserID);
 
   return (
     <div className="recipe">
@@ -52,6 +70,13 @@ const RecipeDetails = () => {
             </ol>
           </div>
         </div>
+
+        {canChange && (
+          <div className="recipe-buttons">
+            <Link to={`/edit/${id}`}>Edit</Link>
+            <button onClick={handleDelete}>Delete</button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -58,3 +58,22 @@
     gap: 0;
   }
 }
+.recipe-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.recipe-buttons a,
+.recipe-buttons button {
+  background-color: #b75d45;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}

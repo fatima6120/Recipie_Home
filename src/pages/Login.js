@@ -15,7 +15,7 @@ const Login = ({ setCurrentUser }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:5000/login", user);
+      const res = await axios.post("/login", user);
       localStorage.setItem("user", JSON.stringify(res.data));
       setCurrentUser(res.data);
       navigate("/");

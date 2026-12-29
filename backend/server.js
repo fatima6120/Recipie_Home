@@ -1,5 +1,8 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 import db from "./db.js";
 
 const app = express();
@@ -166,6 +169,52 @@ app.delete("/recipes/:id", (req, res) => {
       return res.status(404).json({ message: "Recipe not found" });
     }
     return res.json({ message: "Recipe deleted successfully" });
+  });
+});
+
+app.post("/signup", (req, res) => {
+  const { fullName, email, password } = req.body;
+
+  if (!fullName || !email || !password || password.length < 8) {
+    return res.status(400).json({ message: "Check the fields" });
+  }
+
+  const hash = bcrypt.hashSync(password, 10);
+
+  const q =
+    "INSERT INTO users (`FullName`, `Email`, `Password`) VALUES (?,?,?)";
+
+  db.query(q, [fullName, email, hash], (err, data) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json({ message: "Something went wrong" });
+    }
+    return res.status(201).json({ message: "Account created successfully" });
+  });
+});
+
+app.post("/login", (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  const q = "SELECT * FROM users WHERE Email = ?";
+
+  db.query(q, [email], (err, data) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json({ message: "Something went wrong" });
+    }
+
+    const user = data[0];
+    if (!user || !bcrypt.compareSync(String(password), user.Password)) {
+      return res.status(401).json({ message: "Wrong email or password" });
+    }
+
+    const token = jwt.sign({ id: user.UserID }, process.env.JWT_SECRET);
+    return res.json({ token: token, id: user.UserID, role: user.Role });
   });
 });
 

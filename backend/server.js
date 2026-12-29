@@ -21,6 +21,46 @@ app.get("/categories", (req, res) => {
   });
 });
 
+app.get("/recipes", (req, res) => {
+  const category = req.query.category;
+
+  let q =
+    "SELECT r.*, c.CategoryName " +
+    "FROM recipes r INNER JOIN categories c ON r.CategoryID = c.CategoryID ";
+  const values = [];
+
+  if (category) {
+    q += "WHERE c.CategoryName = ? ";
+    values.push(category);
+  }
+  q += "ORDER BY r.RecipeID";
+
+  db.query(q, values, (err, data) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json({ message: "Something went wrong" });
+    }
+    return res.json(data);
+  });
+});
+
+app.get("/recipes/:id", (req, res) => {
+  const q =
+    "SELECT r.*, c.CategoryName " +
+    "FROM recipes r INNER JOIN categories c ON r.CategoryID = c.CategoryID " +
+    "WHERE r.RecipeID = ?";
+
+  db.query(q, [req.params.id], (err, data) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json({ message: "Something went wrong" });
+    }
+    if (data.length === 0) {
+      return res.status(404).json({ message: "Recipe not found" });
+    }
+    return res.json(data[0]);
+  });
+});
 app.listen(5000, () => {
   console.log("Backend running on http://localhost:5000");
 });

@@ -1,13 +1,15 @@
 import mysql from "mysql2";
 
-const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "",
-  database: "recipes_home",
-});
+const db = mysql.createPool(
+  process.env.MYSQL_URL || {
+    host: "localhost",
+    user: "root",
+    password: "",
+    database: "recipes_home",
+  },
+);
 
-db.connect((err) => {
+db.query("SELECT 1", (err) => {
   if (err) {
     console.log("MySQL connection failed: " + (err.message || err.code));
     return;

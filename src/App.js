@@ -8,7 +8,7 @@ import RecipeDetails from "./pages/RecipeDetails";
 import Footer from "./components/Footer";
 import Add from "./pages/Add";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-
+import Edit from "./pages/Edit";
 function App() {
   return (
     <div className="app">
@@ -23,6 +23,7 @@ function App() {
             <Route path="Smoothies" element={<Smoothies />}></Route>
             <Route path="recipe/:id" element={<RecipeDetails />}></Route>
             <Route path="add" element={<Add />}></Route>
+            <Route path="edit/:id" element={<Edit />}></Route>
           </Routes>
           <Footer />
         </div>

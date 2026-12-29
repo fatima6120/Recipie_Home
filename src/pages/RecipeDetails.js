@@ -26,7 +26,7 @@ const RecipeDetails = () => {
 
   return (
     <div className="recipe">
-      <img src={recipe.Image} alt={recipe.Title} />
+      <img src={`/${recipe.Image}`} alt={recipe.Title} />
       <div className="recipe-body">
         <h1>{recipe.Title}</h1>
         <p>{recipe.Description}</p>

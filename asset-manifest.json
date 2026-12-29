@@ -1,0 +1,17 @@
+{
+  "files": {
+    "main.css": "./static/css/main.39147a83.css",
+    "main.js": "./static/js/main.42df7b61.js",
+    "static/media/wlcm.jpeg": "./static/media/wlcm.6ddaed521548e4940839.jpeg",
+    "static/media/main.jpeg": "./static/media/main.25a14c94c90dfa0105dd.jpeg",
+    "static/media/desserts.jpeg": "./static/media/desserts.67354a0baead864b47b1.jpeg",
+    "static/media/smoothies.jpeg": "./static/media/smoothies.32b2aea83fc6d3d31549.jpeg",
+    "index.html": "./index.html",
+    "main.39147a83.css.map": "./static/css/main.39147a83.css.map",
+    "main.42df7b61.js.map": "./static/js/main.42df7b61.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.39147a83.css",
+    "static/js/main.42df7b61.js"
+  ]
+}

@@ -84,37 +84,37 @@ Admin account:
 Screenshots of the UI
 
 Home Page:
-![Home Page](screenshots/home .png)
+![Home Page](screenshots/home.png)
 
 Main Dish Page:
-![Main-Dishes Page](screenshots/main .png)
+![Main-Dishes Page](screenshots/main.png)
 
 Desserts:
-![Desserts Page](screenshots/desserts .png)
+![Desserts Page](screenshots/desserts.png)
 
 Smoothies:
-![Smoothies Page](screenshots/smoothies .png)
+![Smoothies Page](screenshots/smoothies.png)
 
 Recipe Details:
-![Recipe Details Page](screenshots/recipe .png)
+![Recipe Details Page](screenshots/recipe.png)
 
 Recipe Details for an Admin:
-![Admin Recipe Page](screenshots/admin .png)
+![Admin Recipe Page](screenshots/admin.png)
 
 Sign Up:
 ![Sign Up Page](screenshots/signup.png)
 
 Log In:
-![Log In Page](screenshots/login .png)
+![Log In Page](screenshots/login.png)
 
 Add Recipe:
-![Add Recipe Page](screenshots/add .png)
+![Add Recipe Page](screenshots/add.png)
 
 Edit Recipe:
-![Edit Recipe Page](screenshots/edit .png)
+![Edit Recipe Page](screenshots/edit.png)
 
 Contact Us:
-![Contact Page](screenshots/contact .png)
+![Contact Page](screenshots/contact.png)
 
 Database Tables:
-![Database Tables](screenshots/database .png)
+![Database Tables](screenshots/database.png)

@@ -99,14 +99,71 @@ app.post("/recipes", (req, res) => {
         console.log(err);
         return res.status(500).json({ message: "Something went wrong" });
       }
-      return res
-        .status(201)
-        .json({
-          message: "Recipe added successfully",
-          insertId: data.insertId,
-        });
+      return res.status(201).json({
+        message: "Recipe added successfully",
+        insertId: data.insertId,
+      });
     },
   );
+});
+
+app.put("/recipes/:id", (req, res) => {
+  const {
+    title,
+    description,
+    ingredients,
+    steps,
+    prepTime,
+    image,
+    categoryId,
+  } = req.body;
+
+  if (
+    !title ||
+    !description ||
+    !ingredients ||
+    !steps ||
+    !prepTime ||
+    !image ||
+    !categoryId
+  ) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  const q =
+    "UPDATE recipes SET `Title` = ?, `Description` = ?, `Ingredients` = ?, `Steps` = ?, `PrepTime` = ?, `Image` = ?, `CategoryID` = ? WHERE RecipeID = ?";
+
+  db.query(
+    q,
+    [
+      title,
+      description,
+      ingredients,
+      steps,
+      prepTime,
+      image,
+      categoryId,
+      req.params.id,
+    ],
+    (err, data) => {
+      if (err) {
+        console.log(err);
+        return res.status(500).json({ message: "Something went wrong" });
+      }
+      return res.json({ message: "Recipe updated successfully" });
+    },
+  );
+});
+
+app.delete("/recipes/:id", (req, res) => {
+  const q = "DELETE FROM recipes WHERE RecipeID = ?";
+  db.query(q, [req.params.id], (err, data) => {
+    if (err) {
+      console.log(err);
+      return res.status(500).json({ message: "Something went wrong" });
+    }
+    return res.json({ message: "Recipe deleted successfully" });
+  });
 });
 
 app.listen(5000, () => {

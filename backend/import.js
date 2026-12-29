@@ -1,18 +1,33 @@
 import fs from "fs";
-import mysql from "mysql2";
+import db from "./db.js";
 
-const file = fs.readFileSync("../database/recipes_home.sql", "utf8");
-const sql = file.split("USE `recipes_home`;")[1];
+const file = fs.readFileSync("recipes_home.sql", "utf8");
 
-const db = mysql.createConnection(
-  process.env.MYSQL_URL + "?multipleStatements=true",
-);
+const queries = file
+  .replace(/^--.*$/gm, "")
+  .replace(/CREATE DATABASE[^;]*;/i, "")
+  .replace(/^USE [^;]*;/im, "")
+  .split(/;\s*$/m)
+  .filter((q) => q.trim());
 
-db.query(sql, (err) => {
-  if (err) {
-    console.log("Import failed: " + (err.message || err.code));
-  } else {
-    console.log("Import done");
+db.query("SELECT COUNT(*) AS total FROM recipes", (err, data) => {
+  if (!err) {
+    console.log("Already imported, recipes: " + data[0].total);
+    process.exit();
   }
-  db.end();
+
+  const run = (i) => {
+    if (i === queries.length) {
+      console.log("Import done");
+      process.exit();
+    }
+    db.query(queries[i], (err) => {
+      if (err) {
+        console.log("Import failed: " + (err.message || err.code));
+        process.exit(1);
+      }
+      run(i + 1);
+    });
+  };
+  run(0);
 });

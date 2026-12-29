@@ -108,6 +108,7 @@ app.post("/recipes", (req, res) => {
 });
 
 app.put("/recipes/:id", (req, res) => {
+  const id = req.params.id;
   const {
     title,
     description,
@@ -131,36 +132,38 @@ app.put("/recipes/:id", (req, res) => {
   }
 
   const q =
-    "UPDATE recipes SET `Title` = ?, `Description` = ?, `Ingredients` = ?, `Steps` = ?, `PrepTime` = ?, `Image` = ?, `CategoryID` = ? WHERE RecipeID = ?";
+    "UPDATE recipes SET `Title` = ?, `Description` = ?, `Ingredients` = ?, " +
+    "`Steps` = ?, `PrepTime` = ?, `Image` = ?, `CategoryID` = ? WHERE RecipeID = ?";
 
   db.query(
     q,
-    [
-      title,
-      description,
-      ingredients,
-      steps,
-      prepTime,
-      image,
-      categoryId,
-      req.params.id,
-    ],
+    [title, description, ingredients, steps, prepTime, image, categoryId, id],
     (err, data) => {
       if (err) {
         console.log(err);
         return res.status(500).json({ message: "Something went wrong" });
+      }
+      if (data.affectedRows === 0) {
+        return res.status(404).json({ message: "Recipe not found" });
       }
       return res.json({ message: "Recipe updated successfully" });
     },
   );
 });
 
+// DELETE /recipes/:id : delete one recipe
 app.delete("/recipes/:id", (req, res) => {
+  const id = req.params.id;
+
   const q = "DELETE FROM recipes WHERE RecipeID = ?";
-  db.query(q, [req.params.id], (err, data) => {
+
+  db.query(q, [id], (err, data) => {
     if (err) {
       console.log(err);
       return res.status(500).json({ message: "Something went wrong" });
+    }
+    if (data.affectedRows === 0) {
+      return res.status(404).json({ message: "Recipe not found" });
     }
     return res.json({ message: "Recipe deleted successfully" });
   });

@@ -109,3 +109,8 @@
     width: 100%;
   }
 }
+
+#contact-form .error {
+  color: #a12622;
+  margin: 0;
+}

@@ -26,7 +26,7 @@ const NavBar = () => {
               <Link to="Smoothies">Smoothies</Link>
             </div>
           </div>
-
+          <Link to="add">Add Recipe</Link>
           <Link to="ContactUs">Contact us</Link>
         </div>
         <div className="mobile-icon">
@@ -39,6 +39,7 @@ const NavBar = () => {
         <Link to="MainDishes">Main Dishes</Link>
         <Link to="Desserts">Desserts</Link>
         <Link to="Smoothies">Smoothies</Link>
+        <Link to="add">Add Recipe</Link>
       </div>
     </>
   );

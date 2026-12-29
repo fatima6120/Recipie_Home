@@ -1,0 +1,16 @@
+{
+  "name": "recipes-home-backend",
+  "version": "1.0.0",
+  "description": "CSCI426 Project Phase 2 - Express + MySQL API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  }
+}

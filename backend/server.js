@@ -64,6 +64,51 @@ app.get("/recipes/:id", (req, res) => {
     return res.json(data[0]);
   });
 });
+
+app.post("/recipes", (req, res) => {
+  const {
+    title,
+    description,
+    ingredients,
+    steps,
+    prepTime,
+    image,
+    categoryId,
+  } = req.body;
+
+  if (
+    !title ||
+    !description ||
+    !ingredients ||
+    !steps ||
+    !prepTime ||
+    !image ||
+    !categoryId
+  ) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  const q =
+    "INSERT INTO recipes (`Title`, `Description`, `Ingredients`, `Steps`, `PrepTime`, `Image`, `CategoryID`) VALUES (?,?,?,?,?,?,?)";
+
+  db.query(
+    q,
+    [title, description, ingredients, steps, prepTime, image, categoryId],
+    (err, data) => {
+      if (err) {
+        console.log(err);
+        return res.status(500).json({ message: "Something went wrong" });
+      }
+      return res
+        .status(201)
+        .json({
+          message: "Recipe added successfully",
+          insertId: data.insertId,
+        });
+    },
+  );
+});
+
 app.listen(5000, () => {
   console.log("Backend running on http://localhost:5000");
 });
